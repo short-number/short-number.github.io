@@ -29,18 +29,22 @@ echo $lang; // output: "ru"
 ```
 
 ## Overwrite Translations
-To customize existing translations for a supported language, you can provide custom translations as the second argument to the `Lang::set()` method.
+To customize existing or non-existing translations for a supported language, you can provide custom translations as the second argument to the `Lang::set()` method.
 
-There are two approaches to overriding translation suffixes:
+There are three approaches to overriding translations:
 
 1. **Override the current language**: Applies changes to the active language in use. Omitting the second argument keeps any overwrites that were set earlier.
 2. **Override a specific language**: Sets the overwrites for one or more languages at once. Keep in mind that `setOverwrites()` replaces all existing overwrites, not just the ones for the given languages.
+3. **Add a custom language**: Calls `Lang::set('xx', [...])` with a language code that has no built-in set file. In that case, English abbreviation rules are used as the base and your translations are applied.
+
+> [!WARNING]
+> Calling `Lang::set('xx')` without overwrites does not create a custom language. A two-letter code with no built-in set throws an `Unsupported language 'xx'` exception when formatting starts. Provide overwrites to use a custom language.
 
 ::: code-group
 ```php [1. Overwrite Current]
 use Serhii\ShortNumber\Lang;
 
-Lang::set('en', overwrites:
+Lang::set('en', overwrites: [
     'k' => 'kilo',
     'm' => 'mil',
     'b' => 'bil',
@@ -61,6 +65,21 @@ Lang::setOverwrites([
         'q' => 'quad',
     ],
 ]);
+```
+
+```php [3. Add Custom Language]
+use Serhii\ShortNumber\Lang;
+use Serhii\ShortNumber\Number;
+
+Lang::set('xx', [
+    'k' => 'K',
+    'm' => 'M',
+    'b' => 'B',
+    't' => 'T',
+    'q' => 'Q',
+]);
+
+echo Number::short(1500); // output: "1.5K"
 ```
 :::
 
