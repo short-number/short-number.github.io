@@ -25,6 +25,22 @@ use Serhii\ShortNumber\Number;
 echo Number::short(12_345); // output: "12.3K" // [!code focus]
 ```
 
+## Lock the Configuration
+Available starting from version `4.5.0`. In long-running workers, such as Octane, RoadRunner, Swoole or FrankenPHP in worker mode, the configuration survives between requests. Use `configureOnce()` to set it once and prevent further changes:
+
+```php
+use Serhii\ShortNumber\Config;
+use Serhii\ShortNumber\Number;
+
+Number::configureOnce(new Config(decimals: 1)); // [!code focus]
+
+echo Number::short(5_935_235); // output: "5.9m"
+
+Number::configure(new Config(decimals: 2)); // throws LogicException
+```
+
+`configure()` can be called multiple times until `configureOnce()` locks it. Changing the language with `Lang::set()` is still allowed.
+
 ## Available Configurations
 Here is the full list of all available configurations for the latest version:
 
