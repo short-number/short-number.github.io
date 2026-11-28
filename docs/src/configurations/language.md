@@ -13,7 +13,7 @@ For changing the language you want to call `set()` method once before calling ot
 ```php
 use Serhii\ShortNumber\Lang;
 
-Lang::set('ru'); // [!code focus]
+Lang::set('ru');
 ```
 
 To get the current active language you can use the `current()` method, which returns a string representing the current language code.
@@ -21,7 +21,7 @@ To get the current active language you can use the `current()` method, which ret
 ```php{5}
 use Serhii\ShortNumber\Lang;
 
-Lang::set('ru'); // [!code focus:5]
+Lang::set('ru');
 
 $lang = Lang::current();
 
@@ -40,7 +40,7 @@ There are two approaches to overriding translation suffixes:
 ```php [1. Overwrite Current]
 use Serhii\ShortNumber\Lang;
 
-Lang::set('en', overwrites: [ // [!code focus:7]
+Lang::set('en', overwrites:
     'k' => 'kilo',
     'm' => 'mil',
     'b' => 'bil',
@@ -52,7 +52,7 @@ Lang::set('en', overwrites: [ // [!code focus:7]
 ```php [2. Overwrite Specific]
 use Serhii\ShortNumber\Lang;
 
-Lang::setOverwrites([ // [!code focus:9]
+Lang::setOverwrites([
     'en' => [
         'k' => 'kilo',
         'm' => 'mil',
@@ -85,9 +85,9 @@ Here is another example of simple overwrite:
 use Serhii\ShortNumber\Lang;
 use Serhii\ShortNumber\Number;
 
-Lang::set('zh', ['千' => ' 千']); // [!code focus:3]
+Lang::set('zh', ['万' => ' 万']);
 
-echo Number::short(2000); // output: "2 千"
+echo Number::short(12_000); // output: "1.2 万"
 ```
 
 ## Reset to Defaults

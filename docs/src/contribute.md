@@ -15,54 +15,88 @@ For now, languages with their own numerical system like Arabic, Roman, etc. are 
 Add the language set to [`/sets/`](https://github.com/short-number/short-number/tree/master/sets) directory based on the language code. Here is the `/sets/en.php` set for English as an example:
 
 ```php
+use Serhii\ShortNumber\AbbreviationSet;
+use Serhii\ShortNumber\FormulaRule;
+
 return new AbbreviationSet(formula: [
-    4 => [1, 'k'], 5 => [2, 'k'], 6 => [3, 'k'],
-    7 => [1, 'm'], 8 => [2, 'm'], 9 => [3, 'm'],
-    10 => [1, 'b'], 11 => [2, 'b'], 12 => [3, 'b'],
-    13 => [1, 't'], 14 => [2, 't'], 15 => [3, 't'],
-    16 => [1, 'q'], 17 => [2, 'q'], 18 => [3, 'q'],
+    new FormulaRule(inputDigits: 4, integerDigits: 1, suffix: 'k'),
+    new FormulaRule(inputDigits: 5, integerDigits: 2, suffix: 'k'),
+    new FormulaRule(inputDigits: 6, integerDigits: 3, suffix: 'k'),
+    new FormulaRule(inputDigits: 7, integerDigits: 1, suffix: 'm'),
+    new FormulaRule(inputDigits: 8, integerDigits: 2, suffix: 'm'),
+    new FormulaRule(inputDigits: 9, integerDigits: 3, suffix: 'm'),
+    new FormulaRule(inputDigits: 10, integerDigits: 1, suffix: 'b'),
+    new FormulaRule(inputDigits: 11, integerDigits: 2, suffix: 'b'),
+    new FormulaRule(inputDigits: 12, integerDigits: 3, suffix: 'b'),
+    new FormulaRule(inputDigits: 13, integerDigits: 1, suffix: 't'),
+    new FormulaRule(inputDigits: 14, integerDigits: 2, suffix: 't'),
+    new FormulaRule(inputDigits: 15, integerDigits: 3, suffix: 't'),
+    new FormulaRule(inputDigits: 16, integerDigits: 1, suffix: 'q'),
+    new FormulaRule(inputDigits: 17, integerDigits: 2, suffix: 'q'),
+    new FormulaRule(inputDigits: 18, integerDigits: 3, suffix: 'q'),
 ]);
 ```
 
 The instance of the `AbbreviationSet` class should be the main thing returned from this file.
 
-You should define the `formula` for your language. The formula is an array with type `array<int,array{int,string}>`. Keys of the formula array are the amount of digits in the number, and the value is an array with 2 elements. The first element is the number of digits to take from the beginning of the number, and the second element is the suffix for the number.
+You should define the `formula` for your language. The formula is a list of `FormulaRule` objects. Each rule describes how to format a number with a specific amount of digits:
 
-Here is an English example of formulas:
-- `4 => [1, 'k']`: The number `1,000` has `4` digits, we take `1` digit from the beginning of the number and add the suffix `k` to it. Result is `1k`.
-- `8 => [2, 'm']`: The number `44,000,000` has `8` digits, we take `2` digit from the beginning of the number and add the suffix `m` to it. Result is `44m`.
-- `12 => [3, 'b']`: The number `999,000,000,000` has `12` digits, we take `3` digit from the beginning of the number and add the suffix `b` to it. Result is `999b`.
+- `inputDigits`: The amount of digits in the number.
+- `integerDigits`: The amount of digits to take from the beginning of the number. Must be at least `1`.
+- `suffix`: The suffix for the number. Like `k` for thousands in English.
 
-This method of defining suffixes is super flexible and can be used for any language. But, you can do even more with `AbbreviationSet`. Let's take a look at the more advanced example with Chinese language in the [next section](#abbreviation-overwrites).
+Here is how the English set maps input lengths to output:
 
-### Abbreviation Overwrites
-One of the coolest abilities of `AbbreviationSet` is the ability to define `overwrites`. Overwrites will be applied for the final output when the result is ready to be displayed.
+| `inputDigits` | `integerDigits` | `suffix` | Input | Output |
+| --- | --- | --- | --- | --- |
+| `4` | `1` | `k` | `1,000` | `1k` |
+| `8` | `2` | `m` | `44,000,000` | `44m` |
+| `12` | `3` | `b` | `999,000,000,000` | `999b` |
+
+For example, `inputDigits: 8` matches any number with `8` digits. `integerDigits: 2` keeps the first `2` digits (`44`), and `suffix: 'm'` is appended, producing `44m`.
+
+`FormulaRule` also accepts two optional arguments for languages that need more control over the fractional part:
+
+1. `significantDigits`:
+    - The amount of digits to retain when `Config::decimals` is not set.
+    - Default: `null`.
+2. `minimumFractionDigits`:
+    - The minimum amount of fractional digits to display.
+    - Default: `0`.
+
+This method of defining suffixes is super flexible and can be used for any language. Let's take a look at the more advanced example with Chinese language next.
+
+### Significant Digits
+Some languages use their own counting systems and need a different amount of digits. The Chinese set uses `significantDigits` and `minimumFractionDigits` to match CLDR formatting:
 
 ```php
-return new AbbreviationSet(
-    formula: [
-        4 => [1, '千'], 5 => [1, '万'], 6 => [2, '万'],
-        7 => [3, '万'], 8 => [4, '万'], 9 => [1, '亿'],
-        10 => [2, '亿'], 11 => [3, '亿'], 12 => [4, '亿'],
-        13 => [1, '兆'], 14 => [2, '兆'], 15 => [3, '兆'],
-        16 => [4, '兆'], 17 => [1, '京'], 18 => [2, '京'],
-    ],
-    overwrites: [ // [!code ++:12]
-        '1千' => '千',
-        '1万' => '万',
-        '1亿' => '亿',
-        '1兆' => '兆',
-        '1京' => '京',
-        '-1千' => '-千',
-        '-1万' => '-万',
-        '-1亿' => '-亿',
-        '-1兆' => '-兆',
-        '-1京' => '-京',
-    ],
-);
+use Serhii\ShortNumber\AbbreviationSet;
+use Serhii\ShortNumber\FormulaRule;
+
+return new AbbreviationSet(formula: [
+    new FormulaRule(
+        inputDigits: 5,
+        integerDigits: 1,
+        suffix: '万',
+        significantDigits: 2,
+    ),
+    // ...
+    new FormulaRule(
+        inputDigits: 13,
+        integerDigits: 1,
+        suffix: '万亿',
+        significantDigits: 2,
+        minimumFractionDigits: 1,
+    ),
+    // ...
+]);
 ```
 
-In Chinese, instead of showing `1千` (1 thousand), we want to just display `千`. Same applies to other suffixes when the number is `1`. This is where `overwrites` come in handy. The key of the rewrite is the original output, and the value is the new output. Keep in mind that overwrites will be applied to the full output, not just a part of it. The full string has to match the key to be replaced.
+For `12345` the first matching rule is `inputDigits: 5`. It keeps `1` integer digit and `2` significant digits, so the output is `1.2万`. For numbers in the `万亿` range, `minimumFractionDigits: 1` ensures that `1,000,000,000,000` is displayed as `1.0万亿` instead of `1万亿`.
+
+:::tip Decimals Priority
+If you explicitly pass `decimals` to `Config`, it takes priority over `significantDigits`. See [Decimals vs Significant Digits](/configurations/output.html#decimals-vs-significant-digits) for more details.
+:::
 
 ## Step 2. Tests
 In the [`/tests/Sets/`](https://github.com/short-number/short-number/tree/master/tests/Sets) directory, create a test file for your language. The file should be named based on the language name. For example, for the Chinese language, the file is named `ChineseSetTest.php`.
@@ -101,11 +135,11 @@ But, you should obviously do it if your language requires it to be on the end of
 ## Step 3. README File
 Add new language to `README.md` file under the section **Languages** to let everybody know that this library supports your language.
 
-```md
+```md{6}
 ## Languages
 | Flag | Language           | Code |
 | ---- | ------------------ | ---- |
 | 🇷🇺   | Russian            | ru   |
 | 🇬🇧   | English            | en   |
-| 🇨🇳   | Chinese            | zh   | // [!code ++]
+| 🇨🇳   | Chinese            | zh   |
 ```

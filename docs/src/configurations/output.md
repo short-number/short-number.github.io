@@ -30,9 +30,32 @@ Here is the full list of all available configurations for the latest version:
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
-| `decimals` | `int` | `0` | Number of decimals to show on the formatted number |
+| `decimals` | `int|null` | `null` | Number of decimals to show on the formatted number. Falls back to the set's `significantDigits`, or `0` when not defined |
 | `decimalsSeparator` | `string` | `.` | Separator for the decimals |
 | `suffixSeparator` | `string` | `''` | Separator between the suffix and the number. Empty string by default |
 | `upperCase` | `bool` | `false` | Whether to show the suffix in uppercase or not |
 
 The `decimals` option truncates the digits instead of rounding them. The `upperCase` option requires the `mbstring` extension.
+
+## Decimals vs Significant Digits
+Some language sets define `significantDigits` on their `FormulaRule` objects to control how many digits are kept by default. If you explicitly pass `decimals` to `Config`, it takes priority over `significantDigits`.
+
+For example, the Chinese set keeps `2` significant digits by default:
+
+```php
+use Serhii\ShortNumber\Config;
+use Serhii\ShortNumber\Lang;
+use Serhii\ShortNumber\Number;
+
+Lang::set('zh');
+
+echo Number::short(12_345); // output: "1.2万"
+
+Number::configure(new Config(decimals: 3));
+echo Number::short(12_345); // output: "1.234万"
+
+Number::configure(new Config(decimals: 0));
+echo Number::short(12_345); // output: "1万"
+```
+
+When `decimals` is not provided, the `significantDigits` of the matched rule is used. When the rule has no `significantDigits`, the number is formatted with `0` decimals by default.

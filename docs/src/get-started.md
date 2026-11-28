@@ -26,3 +26,4 @@ The list of all supported PHP versions:
 - [8.3 (typed class const, override)](https://www.php.net/releases/8.3/en.php)
 - [8.4 (property hooks, asymmetric visibility)](https://www.php.net/releases/8.4/en.php)
 - [8.5 (URI extension, pipe operator, clone with)](https://www.php.net/releases/8.5/en.php)
+- [8.6 (partial function application, clamp function)](https://www.php.net/releases/8.6/en.php)
