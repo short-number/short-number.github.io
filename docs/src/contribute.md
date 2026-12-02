@@ -55,44 +55,31 @@ Here is how the English set maps input lengths to output:
 
 For example, `inputDigits: 8` matches any number with `8` digits. `integerDigits: 2` keeps the first `2` digits (`44`), and `suffix: 'm'` is appended, producing `44m`.
 
-`FormulaRule` also accepts two optional arguments for languages that need more control over the fractional part:
+`FormulaRule` also accepts optional argument for languages that need more control over the fractional part:
 
-1. `significantDigits`:
+- `significantDigits`:
     - The amount of digits to retain when `Config::decimals` is not set.
     - Default: `null`.
-2. `minimumFractionDigits`:
-    - The minimum amount of fractional digits to display.
-    - Default: `0`.
 
 This method of defining suffixes is super flexible and can be used for any language. Let's take a look at the more advanced example with Chinese language next.
 
 ### Significant Digits
-Some languages use their own counting systems and need a different amount of digits. The Chinese set uses `significantDigits` and `minimumFractionDigits` to match CLDR formatting:
+Some languages use their own counting systems and need a different amount of digits. The Chinese set uses `significantDigits` to match CLDR formatting:
 
 ```php
 use Serhii\ShortNumber\AbbreviationSet;
 use Serhii\ShortNumber\FormulaRule;
 
-return new AbbreviationSet(formula: [
-    new FormulaRule(
-        inputDigits: 5,
-        integerDigits: 1,
-        suffix: '万',
-        significantDigits: 2,
-    ),
-    // ...
-    new FormulaRule(
-        inputDigits: 13,
-        integerDigits: 1,
-        suffix: '万亿',
-        significantDigits: 2,
-        minimumFractionDigits: 1,
-    ),
-    // ...
-]);
+return new AbbreviationSet(
+    formula: [
+        new FormulaRule(inputDigits: 5, integerDigits: 1, suffix: '万', significantDigits: 2),
+        new FormulaRule(inputDigits: 6, integerDigits: 2, suffix: '万', significantDigits: 2),
+        // ...
+    ],
+);
 ```
 
-For `12345` the first matching rule is `inputDigits: 5`. It keeps `1` integer digit and `2` significant digits, so the output is `1.2万`. For numbers in the `万亿` range, `minimumFractionDigits: 1` ensures that `1,000,000,000,000` is displayed as `1.0万亿` instead of `1万亿`.
+For `12345` the first matching rule is `inputDigits: 5`. It keeps `1` integer digit and `2` significant digits, so the output is `1.2万`. For `1,000,000,000,000` the matching rule is `inputDigits: 13`. It keeps `1` integer digit and `2` significant digits, but the remaining digits are all zeros, so they are trimmed and the output is `1万亿`.
 
 :::tip Decimals Priority
 If you explicitly pass `decimals` to `Config`, it takes priority over `significantDigits`. See [Decimals vs Significant Digits](/configurations/output.html#decimals-vs-significant-digits) for more details.
