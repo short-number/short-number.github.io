@@ -51,7 +51,7 @@ Here is the full list of all available configurations for the latest version:
 | `suffixSeparator` | `string` | `''` | Separator between the suffix and the number. Empty string by default |
 | `upperCase` | `bool` | `false` | Whether to show the suffix in uppercase or not |
 
-The `decimals` option truncates the digits instead of rounding them. The `upperCase` option requires the `mbstring` extension.
+The `decimals` option truncates the digits instead of rounding them.
 
 ## Decimals vs Significant Digits
 Some language sets define `significantDigits` on their `FormulaRule` objects to control how many digits are kept by default. If you explicitly pass `decimals` to `Config`, it takes priority over `significantDigits`.
