@@ -12,7 +12,7 @@ For more details about this library you can find on the ["What is Short Number?"
 :::
 
 ## Quick Start
-To use Short Number, first, you need to install it via [Composer](https://getcomposer.org/) package manager and have minimum PHP version `8.1` and the [`mbstring`](https://www.php.net/manual/en/book.mbstring.php) extension enabled (used by the `upperCase` option).
+To use Short Number, first, you need to install it via [Composer](https://getcomposer.org/) package manager and have minimum PHP version `8.1`.
 
 ```bash
 composer require serhii/short-number:^4.0
