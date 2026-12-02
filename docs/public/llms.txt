@@ -15,7 +15,7 @@ Short Number has no external dependencies, requires PHP 8.1 or newer, and suppor
 - [Usage Guide](https://short-number.serhiicho.com/usage-guide): How to shorten numbers with `Number::short()` and change the active language with `Lang::set()`.
 - [What is Short Number?](https://short-number.serhiicho.com/what-is-short-number): Overview, advantages, supported languages, and the largest supported number.
 - [Output Configurations](https://short-number.serhiicho.com/configurations/output): Options for `Config`, including `decimals`, `decimalsSeparator`, `suffixSeparator`, and `upperCase`, plus decimals vs significant digits.
-- [Language Configurations](https://short-number.serhiicho.com/configurations/language): Changing the language, reading the current language, overwriting translations, and resetting to defaults.
+- [Language Configurations](https://short-number.serhiicho.com/configurations/language): Changing the language, accepting locale variants like `ru-RU` or `en_US`, reading the current language, overwriting translations, and resetting to defaults.
 - [Upgrade Guide](https://short-number.serhiicho.com/upgrade): Steps for upgrading from version 3.x to 4.x, including the `conv()` to `short()` rename.
 - [Contribute Locale](https://short-number.serhiicho.com/contribute): How to add a new language by creating an `AbbreviationSet` in the `sets/` directory.
 

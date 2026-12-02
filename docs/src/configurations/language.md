@@ -28,6 +28,33 @@ $lang = Lang::current();
 echo $lang; // output: "ru"
 ```
 
+## Locale Variants
+`Lang::set()` accepts common locale formats and normalizes them to the two-letter language code. Everything after `-` or `_` is ignored, so region and script are dropped.
+
+```php
+use Serhii\ShortNumber\Lang;
+
+Lang::set('ru-RU');      // same as Lang::set('ru')
+Lang::set('en_US');      // same as Lang::set('en')
+Lang::set('RU');         // same as Lang::set('ru')
+Lang::set('zh-Hans-CN'); // same as Lang::set('zh')
+
+echo Lang::current(); // output: "zh"
+```
+
+This is handy when a framework or the `Accept-Language` header gives you a full locale string:
+
+```php
+use Serhii\ShortNumber\Lang;
+
+Lang::set($request->getPreferredLanguage()); // "en-US" becomes "en"
+```
+
+Overwrites are stored under the normalized code as well, so `Lang::set('ru-RU', [...])` applies the same overwrites as `Lang::set('ru', [...])`.
+
+> [!WARNING]
+> Malformed language codes fall back to English and trigger a deprecation notice. In `v5.0.0` they will throw `InvalidArgumentException` instead. A valid code starts with two letters followed by nothing, `-`, or `_`.
+
 ## Overwrite Translations
 To customize existing or non-existing translations for a supported language, you can provide custom translations as the second argument to the `Lang::set()` method.
 

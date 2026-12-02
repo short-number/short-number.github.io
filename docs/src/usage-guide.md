@@ -24,6 +24,8 @@ Lang::set('ru');
 echo Number::short(1_893_234); // output: "1млн"
 ```
 
+`Lang::set()` also accepts locale variants like `ru-RU` or `en_US` and normalizes them to the two-letter code. See the [Locale Variants ](/configurations/language#locale-variants) section for details.
+
 Numbers larger than 999 quadrillions (`999,999,999,999,999,999`) throw [LargeNumberException](https://github.com/short-number/short-number/blob/master/src/Exceptions/LargeNumberException.php).
 
 Learn how to configure the library on the [Configuration](/configurations/output.html) page
