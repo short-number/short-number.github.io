@@ -14,15 +14,15 @@ Below is an example of how to configure decimal formatting:
 use Serhii\ShortNumber\Number;
 use Serhii\ShortNumber\Config;
 
-Number::configure(new Config(decimals: 1, upperCase: true)); // [!code focus]
+Number::configure(new Config(decimals: 1, upperCase: true));
 ```
 
 Once configured, all numbers will be formatted with the specified number of decimal places. For instance:
 
-```php
+```php{3}
 use Serhii\ShortNumber\Number;
 
-echo Number::short(12_345); // output: "12.3K" // [!code focus]
+echo Number::short(12_345); // output: "12.3K"
 ```
 
 ## Lock the Configuration
@@ -32,7 +32,7 @@ Available starting from version `4.5.0`. In long-running workers, such as Octane
 use Serhii\ShortNumber\Config;
 use Serhii\ShortNumber\Number;
 
-Number::configureOnce(new Config(decimals: 1)); // [!code focus]
+Number::configureOnce(new Config(decimals: 1));
 
 echo Number::short(5_935_235); // output: "5.9m"
 

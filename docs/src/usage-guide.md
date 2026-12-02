@@ -10,7 +10,7 @@ To convert a number to a short number, you can use the `Serhii\ShortNumber\Numbe
 ```php
 use Serhii\ShortNumber\Number;
 
-echo Number::short(1_893_234); // output: "1m" // [!code focus:2]
+echo Number::short(1_893_234); // output: "1m"
 echo Number::short(20_234); // output: "20m"
 ```
 
@@ -19,7 +19,7 @@ If you need to change the language of the short number, you can use the `Serhii\
 ```php
 use Serhii\ShortNumber\Lang;
 
-Lang::set('ru'); // [!code focus:3]
+Lang::set('ru');
 
 echo Number::short(1_893_234); // output: "1млн"
 ```
