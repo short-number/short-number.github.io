@@ -82,6 +82,7 @@ export default defineVersionedConfig(
                                     },
                                 ],
                             },
+                            { text: 'API Reference', link: '/api-reference' },
                         ],
                     },
                     {

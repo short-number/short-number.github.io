@@ -4,7 +4,7 @@ title: Output Configurations - 4.x
 description: Learn how to configure the output of Short Number library in your application
 ---
 
-# Output Configurations
+# Configure Output
 You can apply additional configurations to control how numbers are formatted across your application. For example, if you want to display numbers with a specific number of decimal places, you can set this configuration in your provider or bootstrap file.
 
 ## Configuration Example

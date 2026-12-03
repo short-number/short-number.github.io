@@ -5,7 +5,7 @@ description: Learn how to use Short Number library in your application
 ---
 
 # Usage Guide
-To convert a number to a short number, you can use the `Serhii\ShortNumber\Number` class with its `short` method.
+Use `Serhii\ShortNumber\Number::short()` to format an integer as a compact number.
 
 ```php
 use Serhii\ShortNumber\Number;
@@ -14,7 +14,14 @@ echo Number::short(1_893_234); // output: "1m"
 echo Number::short(20_234); // output: "20k"
 ```
 
-To change the language used for the abbreviated number, use the `Serhii\ShortNumber\Lang` class and its `set()` method.
+Negative numbers are supported:
+
+```php
+echo Number::short(-1_893_234); // output: "-1m"
+```
+
+## Change the Language
+Use `Serhii\ShortNumber\Lang::set()` to change the language.
 
 ```php
 use Serhii\ShortNumber\Lang;
@@ -28,4 +35,16 @@ echo Number::short(1_893_234); // output: "1млн"
 
 Every PHP `int` is supported, up to `PHP_INT_MAX` (`9,223,372,036,854,775,807`).
 
-Learn how to configure the library on the [Output Configurations](/configurations/output.html) page.
+## Configure Output
+Use `Serhii\ShortNumber\Config` to control decimal places and capitalization:
+
+```php
+use Serhii\ShortNumber\Config;
+use Serhii\ShortNumber\Number;
+
+Number::configure(new Config(decimals: 1, upperCase: true));
+
+echo Number::short(12_345); // output: "12.3K"
+```
+
+See [Output Configurations](/configurations/output.html) for all available options.

@@ -7,6 +7,14 @@ description: Learn how to contribute to Short Number library by adding a new loc
 # Contribute Locale
 One of the main features of Short Number is the ability to support multiple languages. If you want to add a new language to the library, you can do it by following the steps below.
 
+## Before Contributing
+Before opening a pull request:
+
+- Fork the repository and create a branch for your language.
+- Check the existing sets to follow the same structure.
+- Run the test suite and verify the new set covers every supported number range.
+- Update `README.md` so the language is listed publicly.
+
 :::warning Only Hindu-Arabic Numerals (0-9) Supported
 Languages with a different numeral system, such as Arabic-Indic numerals, are not currently supported. Support for replacing the numeral system may be added in a future version if there is demand.
 :::

@@ -21,15 +21,15 @@ hero:
 
 features:
   - title: No Dependencies
-    details: Short Number is a standalone library that doesn't depend on any other libraries, making it lightweight and efficient. It's optimized for performance and ensures fast and accurate conversions.
+    details: A standalone PHP library with no external dependencies.
     icon: 🚀
   - title: Support for Multiple Languages
-    details: 🇬🇧 🇷🇺 🇺🇦 🇨🇳 🇯🇵<br>Get output in several languages, including English, Russian, Ukrainian, Chinese, and Japanese. You can also contribute your own language by following the documentation.
+    details: 🇬🇧 🇷🇺 🇺🇦 🇨🇳 🇯🇵<br>Format numbers in English, Russian, Ukrainian, Chinese, Japanese, and more.
     icon: 🌍
   - title: Configurable Options to Suit Diverse Use Cases
-    details: You can configure Short Number to suit your needs to the point where you can even modify the output format of the number, overwrite locales and more
+    details: Customize decimal places, suffixes, and translation overwrites.
     icon: ⚙️
   - title: Thorough Documentation for Ease of Use
-    details: Short Number has a detailed documentation that covers all the features of the library including some of the older versions, so you can easily integrate it into your project
+    details: Clear guides for installation, usage, configuration, upgrades, and contributions.
     icon: 📖
 ---

@@ -4,7 +4,7 @@ title: Language Configurations - 4.x
 description: Learn how to configure Short Number library in your application for a particular language
 ---
 
-# Language Configurations
+# Configure Language
 Learn how to configure Short Number by changing the language and overwriting translations.
 
 ## Change Language
