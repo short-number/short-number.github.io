@@ -1,6 +1,6 @@
 ---
 outline: deep
-title: Configurations - 4.x
+title: Configurations - 3.x
 search: false
 description: Learn how to configure Short Number library in your application
 ---
