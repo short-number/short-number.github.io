@@ -39,5 +39,5 @@ Every PHP `int` is supported, up to `PHP_INT_MAX` (`9,223,372,036,854,775,807`) 
 | 🇯🇵   | Japanese  | ja   | 1000     | 100万   | 10億    | 1兆      | 1000兆      | 100京       |
 
 :::tip Different Counting Systems
-Large numbers in languages like Chinese, Japanese, Korean are often abbreviated using their unique counting system, based on units of 1,0000 and 1,0000,0000 instead of 10,000 and 100,000,000. This library considers this when formatting numbers and displays them in the correct format.
+Large numbers in languages like Chinese and Japanese are often abbreviated using unique counting systems based on units of 10,000 and 100,000,000. This library accounts for those systems when formatting numbers.
 :::

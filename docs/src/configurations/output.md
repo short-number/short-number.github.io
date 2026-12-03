@@ -48,8 +48,8 @@ Here is the full list of all available configurations for the latest version:
 | --- | --- | --- | --- |
 | `decimals` | `int|null` | `null` | Number of decimals to show on the formatted number. Falls back to the set's `significantDigits`, or `0` when not defined |
 | `decimalsSeparator` | `string` | `.` | Separator for the decimals |
-| `suffixSeparator` | `string` | `''` | Separator between the suffix and the number. Empty string by default |
-| `upperCase` | `bool` | `false` | Whether to show the suffix in uppercase or not |
+| `suffixSeparator` | `string` | `''` | Separator between the number and its suffix. An empty string by default |
+| `upperCase` | `bool` | `false` | Whether to show the suffix in uppercase |
 
 The `decimals` option truncates the digits instead of rounding them.
 

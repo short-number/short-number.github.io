@@ -5,14 +5,14 @@ description: Learn how to install Short Number library and get started with it
 ---
 
 # Get Started
-Lightweight package shortens given number to a short representation of it. For example **1234** will be formatted to **1k** and **20244023** to **20m**. Package supports multiple languages, the default it's set to English.
+This lightweight package shortens numbers to a compact representation. For example, **1234** will be formatted as **1k**, and **20,244,023** as **20m**. The package supports multiple languages and uses English by default.
 
 :::tip Read More
-For more details about this library you can find on the ["What is Short Number?"](/what-is-short-number) page.
+For more details, see ["What is Short Number?"](/what-is-short-number).
 :::
 
 ## Quick Start
-To use Short Number, first, you need to install it via [Composer](https://getcomposer.org/) package manager and have minimum PHP version `8.1`.
+To use Short Number, install it with [Composer](https://getcomposer.org/) and PHP `8.1` or later.
 
 ```bash
 composer require serhii/short-number:^4.0

@@ -24,7 +24,7 @@ features:
     details: Short Number is a standalone library that doesn't depend on any other libraries, making it lightweight and efficient. It's optimized for performance and ensures fast and accurate conversions.
     icon: 🚀
   - title: Support for Multiple Languages
-    details: 🇬🇧 🇷🇺 🇺🇦 🇨🇳 🇯🇵<br>You can get the output in several different languages such as English, Russian, Chinese, Ukrainian, and you can easily contribute your own language following documentation guide
+    details: 🇬🇧 🇷🇺 🇺🇦 🇨🇳 🇯🇵<br>Get output in several languages, including English, Russian, Ukrainian, Chinese, and Japanese. You can also contribute your own language by following the documentation.
     icon: 🌍
   - title: Configurable Options to Suit Diverse Use Cases
     details: You can configure Short Number to suit your needs to the point where you can even modify the output format of the number, overwrite locales and more

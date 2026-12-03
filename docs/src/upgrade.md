@@ -41,10 +41,10 @@ echo Number::conv(1000); // [!code --]
 echo Number::short(1000); // [!code ++]
 ```
 
-It's behavior remains the same, but the name was changed to better reflect its purpose.
+Its behavior remains the same, but the name was changed to better reflect its purpose.
 
 ## Step 4: Named Argument <Badge type="warning" text="possible" />
-If you are using named argument in the `Lang::set()` method as the second argument, you need to rename it from `custom_translations` to `overwrites`:
+If you are using a named argument for the second argument of `Lang::set()`, rename `custom_translations` to `overwrites`:
 
 ```php
 use Serhii\ShortNumber\Lang;
@@ -58,7 +58,7 @@ Lang::set('en', custom_translations: [ // [!code --]
 ```
 
 ## Step 5: Change Overwrites <Badge type="warning" text="possible" />
-If you are using the [overwrites feature](/configurations/language.html#overwrite-translations) of Short Number where you can overwrite the default translations, you need to change the way you define the overwrites. Here is the old and new ways of doing it:
+If you use Short Number's [overwrites feature](/configurations/language.html#overwrite-translations) to replace default translations, change the way you define the overwrites. Here are the old and new approaches:
 
 ::: code-group
 ```php [Old Way]

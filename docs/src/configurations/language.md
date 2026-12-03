@@ -5,10 +5,10 @@ description: Learn how to configure Short Number library in your application for
 ---
 
 # Language Configurations
-Learn how to configure Short Number by changing language and overwriting translations.
+Learn how to configure Short Number by changing the language and overwriting translations.
 
 ## Change Language
-For changing the language you want to call `set()` method once before calling other methods from this package.
+Call the `set()` method once before using the package's other methods to change the language.
 
 ```php
 use Serhii\ShortNumber\Lang;
@@ -16,7 +16,7 @@ use Serhii\ShortNumber\Lang;
 Lang::set('ru');
 ```
 
-To get the current active language you can use the `current()` method, which returns a string representing the current language code.
+To get the active language, use the `current()` method, which returns the current language code as a string.
 
 ```php{5}
 use Serhii\ShortNumber\Lang;
@@ -53,10 +53,10 @@ Lang::set($request->getPreferredLanguage()); // "en-US" becomes "en"
 Overwrites are stored under the normalized code as well, so `Lang::set('ru-RU', [...])` applies the same overwrites as `Lang::set('ru', [...])`.
 
 > [!WARNING]
-> Malformed language codes fall back to English and trigger a deprecation notice. In `v5.0.0` they will throw `InvalidArgumentException` instead. A valid code starts with two letters followed by nothing, `-`, or `_`.
+> Malformed language codes fall back to English and trigger a deprecation notice. In `v5.0.0`, they will throw `InvalidArgumentException` instead. A valid code starts with two letters, followed by nothing, `-`, or `_`.
 
 ## Overwrite Translations
-To customize existing or non-existing translations for a supported language, you can provide custom translations as the second argument to the `Lang::set()` method.
+To customize existing or missing translations for a supported language, provide custom translations as the second argument to `Lang::set()`.
 
 There are three approaches to overriding translations:
 
@@ -123,9 +123,9 @@ Lang::set('en', overwrites: []);
 echo Number::short(1000); // output: "1k"
 ```
 
-All the language sets live in the [`/sets`](https://github.com/short-number/short-number/tree/master/sets) directory in the root of the project. There, you can find suffixes that you can override.
+All language sets live in the [`/sets`](https://github.com/short-number/short-number/tree/master/sets) directory at the root of the project. There, you can find suffixes that you can override.
 
-Here is another example of simple overwrite:
+Here is another example of a simple overwrite:
 
 ```php
 use Serhii\ShortNumber\Lang;
@@ -137,7 +137,7 @@ echo Number::short(12_000); // output: "1.2 万"
 ```
 
 ## Reset to Defaults
-Use `resetToDefaults()` method to reset the language and overwrites to their default values. For language it will be `en` (English) and for overwrites it will be an empty array.
+Use the `resetToDefaults()` method to reset the language and overwrites to their default values. The language will be `en` (English), and overwrites will be an empty array.
 
 ```php
 use Serhii\ShortNumber\Lang;

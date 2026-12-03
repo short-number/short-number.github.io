@@ -8,11 +8,11 @@ description: Learn how to contribute to Short Number library by adding a new loc
 One of the main features of Short Number is the ability to support multiple languages. If you want to add a new language to the library, you can do it by following the steps below.
 
 :::warning Only Hindu-Arabic Numerals (0-9) Supported
-For now, languages with their own numerical system like Arabic, Roman, etc. are not supported. But, I will definitely consider adding support for the ability to overwrite the numerical system in the future versions if I see a demand for it.
+Languages with a different numeral system, such as Arabic-Indic numerals, are not currently supported. Support for replacing the numeral system may be added in a future version if there is demand.
 :::
 
 ## Step 1. Abbreviation Set
-Add the language set to [`/sets/`](https://github.com/short-number/short-number/tree/master/sets) directory based on the language code. Here is the `/sets/en.php` set for English as an example:
+Add the language set to the [`/sets/`](https://github.com/short-number/short-number/tree/master/sets) directory using the language code. Here is `/sets/en.php`, the set for English:
 
 ```php
 use Serhii\ShortNumber\AbbreviationSet;
@@ -38,12 +38,12 @@ return new AbbreviationSet(formula: [
 ]);
 ```
 
-The instance of the `AbbreviationSet` class should be the main thing returned from this file.
+This file should return an instance of the `AbbreviationSet` class.
 
-You should define the `formula` for your language. The formula is a list of `FormulaRule` objects. Each rule describes how to format a number with a specific amount of digits:
+Define the `formula` for your language. The formula is a list of `FormulaRule` objects. Each rule describes how to format a number with a specific number of digits:
 
-- `inputDigits`: The amount of digits in the number.
-- `integerDigits`: The amount of digits to take from the beginning of the number. Must be at least `1`.
+- `inputDigits`: The number of digits in the number.
+- `integerDigits`: The number of digits to take from the beginning of the number. Must be at least `1`.
 - `suffix`: The suffix for the number. Like `k` for thousands in English.
 
 Here is how the English set maps input lengths to output:
@@ -59,10 +59,10 @@ For example, `inputDigits: 8` matches any number with `8` digits. `integerDigits
 `FormulaRule` also accepts optional argument for languages that need more control over the fractional part:
 
 - `significantDigits`:
-    - The amount of digits to retain when `Config::decimals` is not set.
+    - The number of digits to retain when `Config::decimals` is not set.
     - Default: `null`.
 
-This method of defining suffixes is super flexible and can be used for any language. Let's take a look at the more advanced example with Chinese language next.
+This suffix format is flexible and can be used for any language. Next, let's look at the more advanced Chinese example.
 
 ### Significant Digits
 Some languages use their own counting systems and need a different amount of digits. The Chinese set uses `significantDigits` to match CLDR formatting:
@@ -106,19 +106,19 @@ public static function provideLanguageSet(): array
 }
 ```
 
-One the left we tell how the output result should look like, and on the right, we provide the number that that we want to use as an input to our `Number::short()` method.
+On the left, we define the expected output. On the right, we provide the number to use as input for `Number::short()`.
 
 :::tip PHPUnit Data Providers
-If you don't know about [PHPUnit Data Providers](https://docs.phpunit.de/en/10.5/writing-tests-for-phpunit.html#data-providers) you might want to read about it first before you provide the test data. It's a super easy way to provide test data for your tests.
+If you are unfamiliar with [PHPUnit Data Providers](https://docs.phpunit.de/en/10.5/writing-tests-for-phpunit.html#data-providers), read about them before adding test data. They provide an easy way to supply test data.
 :::
 
-Keep in mind that you don't need to test negative numbers because they are going to be provided by the `self::withNegativeNumbers()` method that you use in your provider. Alternatively, you can change where to place `-` sign by providing a second argument to the `self::withNegativeNumbers()` method. For example, if you want to place `-` sign at the end of the number, you can do it like this:
+You do not need to test negative numbers because `self::withNegativeNumbers()` adds them to the provider. Alternatively, you can change where to place the minus sign by passing a second argument to `self::withNegativeNumbers()`. For example, to place the minus sign at the end of the number:
 
 ```php
 self::withNegativeNumbers([], '%s-');
 ```
 
-But, you should obviously do it if your language requires it to be on the end of the number.
+Use this format only if your language requires the minus sign at the end.
 
 ## Step 3. README File
 Add new language to `README.md` file under the section **Languages** to let everybody know that this library supports your language.
