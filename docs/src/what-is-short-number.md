@@ -11,7 +11,7 @@ Short Number is a lightweight, multilingual PHP library for formatting numbers i
 **Short Number** is focused on providing the best performance and the most accurate number formatting. Here are some of the advantages of using Short Number:
 
 🚀 **Fast execution**\
-Is written in a way to make the number parsing as fast as possible
+Written to make number parsing as fast as possible
 
 🌍 **Multilingual support**\
 Supports multiple languages and can format numbers in different languages
