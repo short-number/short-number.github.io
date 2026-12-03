@@ -1,6 +1,6 @@
 ---
 outline: deep
-title: What is Short Number - 4.x
+title: What is Short Number - 5.x
 description: Learn what Short Number library is and how it can help you format numbers into short, human-readable format
 ---
 

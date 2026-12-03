@@ -1,6 +1,6 @@
 ---
 outline: deep
-title: Language Configurations - 4.x
+title: Language Configurations - 5.x
 description: Learn how to configure Short Number library in your application for a particular language
 ---
 

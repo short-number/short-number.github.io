@@ -11,13 +11,13 @@ hero:
   actions:
     - theme: brand
       text: Get Started →
-      link: /get-started
+      link: /5.x/get-started
     - theme: alt
       text: What is Short Number?
-      link: /what-is-short-number
+      link: /5.x/what-is-short-number
     - theme: alt
-      text: Upgrade to 4.x
-      link: /upgrade
+      text: Upgrade to 5.x
+      link: /5.x/upgrade
 
 features:
   - title: No Dependencies

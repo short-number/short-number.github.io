@@ -1,6 +1,6 @@
 ---
 outline: deep
-title: Get Started - 4.x
+title: Get Started - 5.x
 description: Learn how to install Short Number library and get started with it
 ---
 
@@ -12,17 +12,20 @@ For more details, see ["What is Short Number?"](/what-is-short-number).
 :::
 
 ## Quick Start
-To use Short Number, install it with [Composer](https://getcomposer.org/) and PHP `8.1` or later.
+To use Short Number, install it with [Composer](https://getcomposer.org/).
+
+## Requirements
+
+- PHP `8.3` or later
+- [mbstring](https://www.php.net/manual/en/book.mbstring.php) extension enabled
 
 ```bash
-composer require serhii/short-number:^4.0
+composer require serhii/short-number:^5.0
 ```
 
 ## Supported PHP Versions
 The list of all supported PHP versions:
 
-- [8.1 (enums, readonly properties)](https://www.php.net/releases/8.1/en.php)
-- [8.2 (readonly classes, intersection types)](https://www.php.net/releases/8.2/en.php)
 - [8.3 (typed class const, override)](https://www.php.net/releases/8.3/en.php)
 - [8.4 (property hooks, asymmetric visibility)](https://www.php.net/releases/8.4/en.php)
 - [8.5 (URI extension, pipe operator, clone with)](https://www.php.net/releases/8.5/en.php)

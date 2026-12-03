@@ -1,6 +1,6 @@
 ---
 outline: deep
-title: Contribute Locale - 4.x
+title: Contribute Locale - 5.x
 description: Learn how to contribute to Short Number library by adding a new locale
 ---
 

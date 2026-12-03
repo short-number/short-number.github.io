@@ -1,6 +1,6 @@
 ---
 outline: deep
-title: Output Configurations - 4.x
+title: Output Configurations - 5.x
 description: Learn how to configure the output of Short Number library in your application
 ---
 
