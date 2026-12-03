@@ -1,8 +1,8 @@
 # Short Number
 
-> Short Number is a lightweight, multilingual PHP library for formatting large numbers into compact, human-readable abbreviations such as `1k`, `1m`, `1b`, `1t`, and `1q`.
+> Short Number is a lightweight, multilingual PHP library for formatting large numbers into compact, human-readable abbreviations such as `1k`, `1m`, `1b`, `1t`, `1q`, and `1qi`.
 
-Short Number has no external dependencies, requires PHP 8.1 or newer, and supports English, Russian, Ukrainian, Chinese, and Japanese out of the box. Numbers larger than 999 quadrillions (`999,999,999,999,999,999`) throw `LargeNumberException`.
+Short Number has no external dependencies, requires PHP 8.1 or newer, and supports English, Russian, Ukrainian, Chinese, and Japanese out of the box. Every PHP `int` is supported, up to `PHP_INT_MAX` (`9,223,372,036,854,775,807`).
 
 - Install: `composer require serhii/short-number:^4.0`
 - Format a number: `Number::short(1_893_234)` returns `"1m"`
