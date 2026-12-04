@@ -46,7 +46,7 @@ Here is the full list of all available configurations for the latest version:
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
-| `decimals` | `int|null` | `null` | Number of decimals to show on the formatted number. Falls back to the set's `significantDigits`, or `0` when not defined |
+| `decimals` | `int` | `null` | Number of decimals to show on the formatted number. Falls back to the set's `significantDigits`, or `0` when not defined |
 | `decimalsSeparator` | `string` | `.` | Separator for the decimals |
 | `suffixSeparator` | `string` | `''` | Separator between the number and its suffix. An empty string by default |
 | `upperCase` | `bool` | `false` | Whether to show the suffix in uppercase |
