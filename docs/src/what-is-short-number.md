@@ -17,7 +17,7 @@ Written to make number parsing as fast as possible
 Supports multiple languages and can format numbers in different languages
 
 📦 **Lightweight**\
-Has no external dependencies and is very lightweight
+Has no third-party dependencies; only PHP and the `mbstring` extension are required
 
 🪶 **Low memory usage**\
 Loads only needed data into memory when parsing the input

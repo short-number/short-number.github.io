@@ -83,6 +83,8 @@ export default defineVersionedConfig(
                                 ],
                             },
                             { text: 'API Reference', link: '/api-reference' },
+                            { text: 'Error Handling', link: '/error-handling' },
+                            { text: 'Long-running Workers', link: '/workers' },
                         ],
                     },
                     {

@@ -20,8 +20,8 @@ hero:
       link: /5.x/upgrade
 
 features:
-  - title: No Dependencies
-    details: A standalone PHP library with no external dependencies.
+  - title: No External Packages
+    details: A standalone PHP library with no third-party dependencies.
     icon: 🚀
   - title: Support for Multiple Languages
     details: 🇬🇧 🇷🇺 🇺🇦 🇨🇳 🇯🇵<br>Format numbers in English, Russian, Ukrainian, Chinese, Japanese, and more.

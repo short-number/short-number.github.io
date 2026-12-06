@@ -26,7 +26,7 @@ echo Number::short(12_345); // output: "12.3K"
 ```
 
 ## Lock the Configuration
-Available starting from version `4.5.0`. In long-running workers, such as Octane, RoadRunner, Swoole or FrankenPHP in worker mode, the configuration survives between requests. Use `configureOnce()` to set it once and prevent further changes:
+In long-running workers, such as Octane, RoadRunner, Swoole or FrankenPHP in worker mode, the configuration survives between requests. Use `configureOnce()` to set it once and prevent further changes:
 
 ```php
 use Serhii\ShortNumber\Config;
@@ -39,7 +39,34 @@ echo Number::short(5_935_235); // output: "5.9m"
 Number::configure(new Config(decimals: 2)); // throws LogicException
 ```
 
-`configure()` can be called multiple times until `configureOnce()` locks it. Changing the language with `Lang::set()` is still allowed.
+`configure()` can be called multiple times until `configureOnce()` locks it.
+
+## What Is Locked
+
+After `configureOnce()`, these methods throw `LogicException`:
+
+- `Number::configure()`
+- `Number::configureOnce()`
+- `Lang::set()`
+- `Lang::register()`
+- `Lang::extend()`
+- `Lang::overwrite()`
+- `Lang::setOverwrites()`
+- `Lang::resetToDefaults()`
+
+```php
+use Serhii\ShortNumber\Config;
+use Serhii\ShortNumber\Lang;
+use Serhii\ShortNumber\Number;
+
+Number::configureOnce(new Config(decimals: 1));
+
+echo Number::short(5_935_235, 'ru'); // output: "5.9млн"
+
+Lang::set('ru'); // throws LogicException
+```
+
+See [Long-running Workers](/workers) for a complete boot and per-request setup.
 
 ## Available Configurations
 Here is the full list of all available configurations for the latest version:
@@ -51,7 +78,7 @@ Here is the full list of all available configurations for the latest version:
 | `suffixSeparator` | `string` | `''` | Separator between the number and its suffix. An empty string by default |
 | `upperCase` | `bool` | `false` | Whether to show the suffix in uppercase |
 
-The `decimals` option truncates the digits instead of rounding them.
+The `decimals` option truncates the digits instead of rounding them. Negative values throw `InvalidArgumentException`.
 
 ## Decimals vs Significant Digits
 Some language sets define `significantDigits` on their `FormulaRule` objects to control how many digits are kept by default. If you explicitly pass `decimals` to `Config`, it takes priority over `significantDigits`.
