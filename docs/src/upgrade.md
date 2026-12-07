@@ -119,20 +119,24 @@ echo Number::short(1_500_000); // output: "1M"
 
 Neither `register()` nor `extend()` selects the language. Registering an existing code replaces its built-in formula, and registering the same code twice throws `LanguageAlreadyExistsException`. `Lang::resetToDefaults()` now also clears languages added with either method.
 
-## Step 7: Update `Lang::setOverwrites()` Calls <Badge type="warning" text="possible" />
+## Step 7: `Lang::setOverwrites()` Throws Exception <Badge type="warning" text="possible" />
 
-`Lang::setOverwrites()` now replaces every language's overwrites instead of merging them. Call it once with the complete map, or use `Lang::overwrite()` for incremental changes.
+`setOverwrites()` now throws `LanguageNotFoundException` for unregistered languages and `InvalidArgumentException` for suffixes the language does not use.
 
 ```php
 use Serhii\ShortNumber\Lang;
 
-Lang::setOverwrites([
+$overwrites = [
     'en' => ['k' => 'kilo'],
     'ru' => ['тыс' => ' тысяч'],
-]);
-```
+];
 
-Both `setOverwrites()` and `overwrite()` now throw `LanguageNotFoundException` for unregistered languages and `InvalidArgumentException` for suffixes the language does not use.
+try {
+    Lang::setOverwrites($overwrites);
+} catch (Exception $e) {
+    // handle it here
+}
+```
 
 ## Step 8: Update Exception Handling <Badge type="warning" text="possible" />
 
