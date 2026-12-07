@@ -15,16 +15,16 @@ Short Number requires PHP 8.3 or newer with the `mbstring` extension, and suppor
 
 ## Documentation
 
-- [Get Started](https://short-number.serhiicho.com/get-started): Installation requirements, Composer command, quick start, and supported PHP versions (8.3 to 8.6).
-- [Usage Guide](https://short-number.serhiicho.com/usage-guide): How to shorten numbers with `Number::short()`, use a per-call language, and configure output.
-- [What is Short Number?](https://short-number.serhiicho.com/what-is-short-number): Overview, advantages, supported languages, and the largest supported number.
-- [Output Configurations](https://short-number.serhiicho.com/configurations/output): Options for `Config`, including `decimals`, `decimalsSeparator`, `suffixSeparator`, and `upperCase`, plus decimals vs significant digits and `configureOnce()` locking.
-- [Language Configurations](https://short-number.serhiicho.com/configurations/language): Changing the language, per-call language selection, locale variants, registering formulas, extending languages with custom suffixes, overwriting translations, and resetting to defaults.
-- [API Reference](https://short-number.serhiicho.com/api-reference): Public methods on `Number` and `Lang`, `FormulaRule`, and the exception hierarchy.
-- [Error Handling](https://short-number.serhiicho.com/error-handling): Exceptions thrown by Short Number, when each one is thrown, and the exception hierarchy.
-- [Long-running Workers](https://short-number.serhiicho.com/workers): Boot setup and per-call language selection for Octane, RoadRunner, Swoole, and FrankenPHP.
-- [Upgrade Guide](https://short-number.serhiicho.com/upgrade): Steps for upgrading from version 4.x to 5.x, including the `Lang::set()` and `Lang::setOverwrites()` changes.
-- [Contribute Locale](https://short-number.serhiicho.com/contribute): How to add a new language by creating an `AbbreviationSet` in the `sets/` directory.
+- [Get Started](https://short-number.serhiicho.com/5.x/get-started): Installation requirements, Composer command, quick start, and supported PHP versions (8.3 to 8.6).
+- [Usage Guide](https://short-number.serhiicho.com/5.x/usage-guide): How to shorten numbers with `Number::short()`, use a per-call language, and configure output.
+- [What is Short Number?](https://short-number.serhiicho.com/5.x/what-is-short-number): Overview, advantages, supported languages, and the largest supported number.
+- [Output Configurations](https://short-number.serhiicho.com/5.x/configurations/output): Options for `Config`, including `decimals`, `decimalsSeparator`, `suffixSeparator`, and `upperCase`, plus decimals vs significant digits and `configureOnce()` locking.
+- [Language Configurations](https://short-number.serhiicho.com/5.x/configurations/language): Changing the language, per-call language selection, locale variants, registering formulas, extending languages with custom suffixes, overwriting translations, and resetting to defaults.
+- [API Reference](https://short-number.serhiicho.com/5.x/api-reference): Public methods on `Number` and `Lang`, `FormulaRule`, and the exception hierarchy.
+- [Error Handling](https://short-number.serhiicho.com/5.x/error-handling): Exceptions thrown by Short Number, when each one is thrown, and the exception hierarchy.
+- [Long-running Workers](https://short-number.serhiicho.com/5.x/workers): Boot setup and per-call language selection for Octane, RoadRunner, Swoole, and FrankenPHP.
+- [Upgrade Guide](https://short-number.serhiicho.com/5.x/upgrade): Steps for upgrading from version 4.x to 5.x, including the `Lang::set()` and `Lang::setOverwrites()` changes.
+- [Contribute Locale](https://short-number.serhiicho.com/5.x/contribute): How to add a new language by creating an `AbbreviationSet` in the `sets/` directory.
 
 ## Source Code
 
