@@ -75,7 +75,7 @@ $language = $request->user()?->language ?? 'en';
 echo Number::short($value, $language); // e.g. "1.5 тысяч" for 'ru'
 ```
 
-After `configureOnce()`, [these](/configurations/output#what-is-locked) methods throw `LogicException`. Don't call any of them per request. Use the language argument of `Number::short()` instead. Read [Lock the Configuration](/configurations/output#lock-the-configuration) for more details about `configureOnce()`.
+After `configureOnce()`, [these](/configuration/formatting#what-is-locked) methods throw `LogicException`. Don't call any of them per request. Use the language argument of `Number::short()` instead. Read [Lock the Configuration](/configuration/formatting#lock-the-configuration) for more details about `configureOnce()`.
 
 ## Overwrites
 

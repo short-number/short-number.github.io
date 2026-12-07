@@ -1,11 +1,11 @@
 ---
 outline: deep
-title: Output Configurations - 5.x
-description: Learn how to configure the output of Short Number library in your application
+title: Formatting - 5.x
+description: Learn how to configure the output formatting of Short Number library in your application
 ---
 
-# Configure Output
-You can apply additional configurations to control how numbers are formatted across your application. For example, if you want to display numbers with a specific number of decimal places, you can set this configuration in your provider or bootstrap file.
+# Formatting
+You can configure how numbers are formatted across your application. For example, if you want to display numbers with a specific number of decimal places, set this configuration in your provider or bootstrap file.
 
 ## Configuration Example
 Below is an example of how to configure decimal formatting:
@@ -68,8 +68,8 @@ Lang::set('ru'); // throws LogicException
 
 See [Long-running Workers](/workers) for a complete boot and per-request setup.
 
-## Available Configurations
-Here is the full list of all available configurations for the latest version:
+## Available Options
+Here is the full list of all available `Config` options for the latest version:
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |

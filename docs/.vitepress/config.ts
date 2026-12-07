@@ -69,22 +69,31 @@ export default defineVersionedConfig(
                         items: [
                             { text: 'Get Started', link: '/get-started' },
                             { text: 'Usage Guide', link: '/usage-guide' },
-                            {
-                                text: 'Configurations',
-                                items: [
-                                    {
-                                        text: 'Output',
-                                        link: '/configurations/output',
-                                    },
-                                    {
-                                        text: 'Language',
-                                        link: '/configurations/language',
-                                    },
-                                ],
-                            },
-                            { text: 'API Reference', link: '/api-reference' },
-                            { text: 'Error Handling', link: '/error-handling' },
                             { text: 'Long-running Workers', link: '/workers' },
+                            { text: 'Error Handling', link: '/error-handling' },
+                        ],
+                    },
+                    {
+                        text: 'Configuration',
+                        items: [
+                            {
+                                text: 'Formatting',
+                                link: '/configuration/formatting',
+                            },
+                            {
+                                text: 'Languages',
+                                link: '/configuration/languages',
+                            },
+                            {
+                                text: 'Custom Languages',
+                                link: '/configuration/custom-languages',
+                            },
+                        ],
+                    },
+                    {
+                        text: 'Reference',
+                        items: [
+                            { text: 'API Reference', link: '/api-reference' },
                         ],
                     },
                     {

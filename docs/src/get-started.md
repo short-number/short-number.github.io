@@ -7,9 +7,7 @@ description: Learn how to install Short Number library and get started with it
 # Get Started
 This lightweight package shortens numbers to a compact representation. For example, **1234** will be formatted as **1k**, and **20,244,023** as **20m**. The package supports multiple languages and uses English by default.
 
-:::tip Read More
 For more details, see ["What is Short Number?"](/what-is-short-number).
-:::
 
 ## Requirements
 
@@ -34,7 +32,7 @@ echo Number::short(1_893_234); // output: "1m"
 echo Number::short(1_893_234, 'ru'); // output: "1млн"
 ```
 
-See the [Usage Guide](/usage-guide) for more examples, or [Language Configurations](/configurations/language) to add custom languages and overwrite suffixes.
+See the [Usage Guide](/usage-guide) for more examples, or [Custom Languages](/configuration/custom-languages) to add custom languages and overwrite suffixes.
 
 ## Supported PHP Versions
 The list of all supported PHP versions:

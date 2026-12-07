@@ -8,7 +8,7 @@ description: Learn how to contribute to Short Number library by adding a new loc
 One of the main features of Short Number is the ability to support multiple languages. If you want to add a new language to the library, you can do it by following the steps below.
 
 :::tip Runtime Languages
-If you only need a custom language in your application, you don't have to add a set file. Use `Lang::register()` with `FormulaRule` objects at runtime, or `Lang::extend()` to reuse another language's formula with different suffixes. See [Register a Language](/configurations/language#register-a-language) and [Extend a Language](/configurations/language#extend-a-language).
+If you only need a custom language in your application, you don't have to add a set file. Use `Lang::register()` with `FormulaRule` objects at runtime, or `Lang::extend()` to reuse another language's formula with different suffixes. See [Register a Language](/configuration/custom-languages#register-a-language) and [Extend a Language](/configuration/custom-languages#extend-a-language).
 :::
 
 ## Before Contributing
@@ -98,7 +98,7 @@ return new AbbreviationSet(
 For `12345` the first matching rule is `inputDigits: 5`. It keeps `1` integer digit and `2` significant digits, so the output is `1.2万`. For `1,000,000,000,000` the matching rule is `inputDigits: 13`. It keeps `1` integer digit and `2` significant digits, but the remaining digits are all zeros, so they are trimmed and the output is `1万亿`.
 
 :::tip Decimals Priority
-If you explicitly pass `decimals` to `Config`, it takes priority over `significantDigits`. See [Decimals vs Significant Digits](/configurations/output#decimals-vs-significant-digits) for more details.
+If you explicitly pass `decimals` to `Config`, it takes priority over `significantDigits`. See [Decimals vs Significant Digits](/configuration/formatting#decimals-vs-significant-digits) for more details.
 :::
 
 ## Step 2. Tests
