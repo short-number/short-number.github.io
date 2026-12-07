@@ -76,7 +76,7 @@ Lang::register('xx', [
 ```
 
 ### `Lang::extend()`
-Registers a language by copying another language's formula and replacing some or all of its suffixes. It does not select the language. The base language can be built-in or registered with `register()` or `extend()`. Registering the target code twice throws `LanguageAlreadyExistsException`.
+Registers a language by copying another language's formula and replacing some or all of its suffixes. It does not select the language. The base language can be built-in or registered with `register()` or `extend()`. Extending an existing language (including a built-in one) throws `LanguageAlreadyExistsException`.
 
 ```php
 Lang::extend('de', from: 'en', suffixes: [
@@ -153,17 +153,4 @@ new FormulaRule(
 When `significantDigits` is smaller than `integerDigits`, the remaining integer positions are filled with zeros. For example, the Japanese set uses `integerDigits: 4` and `significantDigits: 2` to format `1_254_939_942_239_191` as `1200兆`.
 
 ## Exceptions
-| Exception | When it is thrown |
-| --- | --- |
-| `InvalidArgumentException` | Malformed language code, unknown suffix, empty formula, duplicate `inputDigits`, or negative `Config::decimals` |
-| `LanguageNotFoundException` | A language is not registered, including the base language passed to `Lang::extend()` |
-| `LanguageAlreadyExistsException` | `Lang::register()` or `Lang::extend()` is called twice for the same language |
-| `BadMethodCallException` | `Lang::set()` is called with a second argument |
-| `LogicException` | Configuration or language state is changed after `configureOnce()` |
-| `MissingRuleException` | A language formula has no rule for the number's digit count |
-
-These exceptions extend `Serhii\ShortNumber\Exceptions\ShortNumberException`, which extends `RuntimeException`:
-
-- `LanguageNotFoundException`
-- `LanguageAlreadyExistsException`
-- `MissingRuleException`
+See [Error Handling](/error-handling) for the full list of exceptions and the exception hierarchy.

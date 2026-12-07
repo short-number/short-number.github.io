@@ -26,7 +26,6 @@ composer require serhii/short-number:^5.0
 ## Quick Start
 
 ```php
-use Serhii\ShortNumber\Lang;
 use Serhii\ShortNumber\Number;
 
 echo Number::short(1_893_234); // output: "1m"

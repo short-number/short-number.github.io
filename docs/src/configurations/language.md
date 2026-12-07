@@ -47,7 +47,7 @@ echo Lang::current(); // output: "en"
 This is also how you use another language after `configureOnce()` has locked language changes.
 
 ## Locale Variants
-`Lang::set()`, `Lang::register()`, `Lang::extend()`, `Lang::overwrite()` and `Lang::setOverwrites()` accept common locale formats and normalize them to the two-letter language code. Everything after `-` or `_` is ignored, so region and script are dropped.
+`Lang::set()`, `Lang::register()`, `Lang::extend()`, `Lang::overwrite()`, `Lang::setOverwrites()` and `Number::short()` accept common locale formats and normalize them to the two-letter language code. Everything after `-` or `_` is ignored, so region and script are dropped.
 
 ```php
 use Serhii\ShortNumber\Lang;
@@ -122,7 +122,7 @@ echo Number::short(3_000_000_000, 'de'); // output: "3b"
 
 The base language can be built-in or registered with `register()` or `extend()`. Suffixes that are not replaced keep the base language's value, and `significantDigits` is preserved. Extension does not inherit the base language's overwrites.
 
-The target language must not be registered yet, so each code can be extended once. Registering or extending a built-in code replaces that built-in for the language code.
+The target language must not exist yet (neither built-in nor registered), or `LanguageAlreadyExistsException` is thrown. To override a built-in language's formula, use `Lang::register()`, or use `Lang::overwrite()` to customize its suffixes.
 
 ## Overwrite Translations
 To customize suffixes on an existing language, there are two methods. Both throw `LanguageNotFoundException` for unregistered languages and `InvalidArgumentException` when a suffix is not used by that language.

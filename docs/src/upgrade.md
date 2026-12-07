@@ -144,10 +144,10 @@ Unregistered languages now throw `LanguageNotFoundException`, which extends `Run
 
 ::: code-group
 ```php [Old Way]
-use Serhii\ShortNumber\Number;
+use Serhii\ShortNumber\Lang;
 
 try {
-    Number::short(1000, 'xx');
+    Lang::set('xx');
 } catch (InvalidArgumentException) {
     // not reached in 5.x
 }

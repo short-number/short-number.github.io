@@ -11,7 +11,7 @@ PHP-FPM resets static state after every request. Long-running workers such as La
 Short Number 5 avoids this in two ways:
 
 - **Per-call language:** [Number::short($number, $language)](/api-reference#number-short) picks the language without touching global state.
-- **Boot-time lock:** [Number::configureOnce()](/api-reference#number-configureonce) applies your configuration and then locks it. After that, every method that changes global configuration or language state throws a [LogicException](/api-reference#exceptions) instead of silently leaking into other requests.
+- **Boot-time lock:** [Number::configureOnce()](/api-reference#number-configureonce) applies your configuration and then locks it. After that, every method that changes global configuration or language state throws a [LogicException](/error-handling) instead of silently leaking into other requests.
 
 The lock is per worker process. Each worker runs your boot code once and is then locked independently.
 
