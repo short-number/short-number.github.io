@@ -99,6 +99,40 @@ export default defineVersionedConfig(
                         ],
                     },
                 ],
+                '4.x': [
+                    {
+                        text: 'Guide',
+                        items: [
+                            { text: 'Get Started', link: '/get-started' },
+                            { text: 'Usage Guide', link: '/usage-guide' },
+                            {
+                                text: 'Configurations',
+                                items: [
+                                    {
+                                        text: 'Output',
+                                        link: '/configurations/output',
+                                    },
+                                    {
+                                        text: 'Language',
+                                        link: '/configurations/language',
+                                    },
+                                ],
+                            },
+                            { text: 'API Reference', link: '/api-reference' },
+                        ],
+                    },
+                    {
+                        text: 'Information',
+                        items: [
+                            { text: 'Upgrade Guide', link: '/upgrade' },
+                            {
+                                text: 'What is Short Number?',
+                                link: '/what-is-short-number',
+                            },
+                            { text: 'Contribute', link: '/contribute' },
+                        ],
+                    },
+                ],
                 '3.x': [
                     { text: 'Get Started', link: '/get-started' },
                     { text: 'Configurations', link: '/configurations' },
