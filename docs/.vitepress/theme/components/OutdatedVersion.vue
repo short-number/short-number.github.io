@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useRouter } from 'vitepress'
 import { computed } from 'vue'
-import { outdatedVersions } from '@/versions'
+import { outdatedVersions, latestVersion } from '@/versions'
 
 const router = useRouter()
 
@@ -16,7 +16,7 @@ const show = computed(() => {
         <p class="custom-block-title">Outdated version</p>
         <p>
             You are viewing the outdated version of Short Number.
-            <a href="/">Switch to the latest version</a> to get all the new features
+            <a :href="`/${latestVersion}/`">Switch to the latest version</a> to get all the new features
             and improvements
         </p>
     </div>
